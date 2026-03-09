@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Online Examination</title>
+
+<style>
+body{
+font-family:Arial;
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+h2{
+text-align:center;
+}
+
+.q{
+margin-bottom:20px;
+padding:10px;
+border-bottom:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Online Examination</h2>
+
+<label>Student Name:</label>
+<input type="text" id="studentName" required style="width:100%;padding:8px">
+
+<form id="examForm">
+
+<!-- QUESTIONS -->
+
+<div class="q"><p>1. Which statement best describes communication?</p>
+<label><input type="radio" name="q1" value="A"> A</label><br>
+<label><input type="radio" name="q1" value="B"> B</label><br>
+<label><input type="radio" name="q1" value="C"> C</label><br>
+<label><input type="radio" name="q1" value="D"> D</label><br>
+</div>
+
+<!-- (Your 50 questions continue exactly like this format) -->
+
+<br>
+<button type="submit">Submit Exam</button>
+
+</form>
+
+<script>
+
+const answers={
+q1:"C",q2:"B",q3:"D",q4:"B",q5:"B",q6:"B",q7:"A",q8:"B",q9:"B",q10:"D",
+q11:"A",q12:"B",q13:"B",q14:"B",q15:"C",q16:"C",q17:"A",q18:"A",q19:"B",q20:"D",
+q21:"B",q22:"B",q23:"B",q24:"C",q25:"A",q26:"B",q27:"B",q28:"A",q29:"B",q30:"C",
+q31:"B",q32:"A",q33:"A",q34:"A",q35:"A",q36:"B",q37:"A",q38:"A",q39:"B",q40:"A",
+q41:"B",q42:"A",q43:"A",q44:"A",q45:"A",q46:"A",q47:"A",q48:"D",q49:"A",q50:"D"
+};
+
+document.getElementById("examForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("studentName").value;
+
+if(name==""){
+alert("Please enter your name");
+return;
+}
+
+let score=0;
+
+for(let q in answers){
+
+let selected=document.querySelector('input[name="'+q+'"]:checked');
+
+if(selected){
+if(selected.value===answers[q]){
+score++;
+}
+}
+
+}
+
+let data={
+name:name,
+score:score,
+total:50,
+timestamp:new Date().toLocaleString()
+};
+
+fetch("https://script.google.com/macros/s/AKfycbz7hgSF6rFaraFLNO-k-wy5d3zwtZcQUiKcqbvcwJZmTK79gx0DhnOcFqENJBkrgD_t/exec",{
+method:"POST",
+mode:"no-cors",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(data)
+});
+
+document.body.innerHTML="<h2>Exam submitted successfully.</h2><p>You may now close this page.</p>";
+
+});
+
+</script>
+
+</body>
+</html>
